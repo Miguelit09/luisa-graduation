@@ -1,7 +1,7 @@
 /**
  * Contenido de las 11 casillas.
  * title = título | verse = referencia bíblica | note = notita
- * Foto del final: public/assets/photo-placeholder.jpg
+ * Foto del final: public/assets/photo.jpeg
  */
 export const STATIONS = [
   {
@@ -69,7 +69,7 @@ export const STATIONS = [
     title: 'Brillar en el Mundo',
     verse: 'Mateo 5:16',
     note: 'Este logro y todo lo que realices sea para la gloria de Dios, y con la luz que Cristo ha puesto en ti, sigas llenando de luz la vida de las personas que te rodean.',
-    photo: 'assets/photo-placeholder.jpg',
+    photo: 'assets/photo.jpeg',
     finaleTitle: '¡Felicitaciones, Luisa!',
   },
 ]

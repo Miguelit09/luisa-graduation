@@ -35,7 +35,7 @@ function sampleBackgroundColor(data, width, height) {
 
 function isBackground(r, g, b, a, bg) {
   if (a < 20) return true
-  // Nunca borrar blancos/cremas del vestido
+  // Nunca borrar blancos de la blusa
   const brightness = (r + g + b) / 3
   const chroma = Math.max(r, g, b) - Math.min(r, g, b)
   if (brightness > 150 && chroma < 65) return false
@@ -44,20 +44,22 @@ function isBackground(r, g, b, a, bg) {
   if (colorDist(r, g, b, br, bgc, bb) < 75) return true
   // Solo rosa / magenta de chroma key
   if (r > 150 && g < 120 && b > 70 && r - g > 50) return true
-  // Solo verde chroma key
-  if (g > 170 && g - r > 60 && g - b > 60) return true
+  // Verde chroma key, también el borde oscuro que queda en las botas
+  if (g > r + 28 && g > b + 20 && r < 120 && b < 140) return true
   return false
 }
 
-/** Solo cambia color: crema/rosado del vestido → blanco opaco */
+/** Solo la blusa clara pasa a blanco. La falda y las botas negras se quedan. */
 function whitenDressPixel(r, g, b, a) {
   if (a < 20) return [r, g, b, a]
   const brightness = (r + g + b) / 3
   const chroma = Math.max(r, g, b) - Math.min(r, g, b)
   const looksLikeSkin = r > 180 && g > 120 && g < 190 && b < 150 && r - b > 40
   if (looksLikeSkin) return [r, g, b, a]
+  // Pliegues grises de la falda negra no se blanquean
+  if (brightness < 175) return [r, g, b, a]
 
-  if (brightness > 145 && chroma < 70) {
+  if (brightness > 175 && chroma < 55) {
     const strength = 0.85
     return [
       Math.round(r + (255 - r) * strength),
@@ -201,41 +203,45 @@ function drawFallbackPose(pose) {
   const hair = '#c4a06a'
   const hairDark = '#9a7848'
   const skin = '#f0c7a0'
-  const dress = '#ffffff'
-  const dressShade = '#e8e8ee'
-  const shoe = '#5c4a3a'
+  const blouse = '#ffffff'
+  const blouseShade = '#e4e4ea'
+  const skirt = '#1c1c22'
+  const skirtShade = '#2e2e36'
+  const boot = '#111114'
 
   // sombra
-  px(34, 88, 28, 4, 'rgba(40,60,70,0.25)')
+  px(34, 90, 28, 3, 'rgba(40,60,70,0.25)')
 
   if (pose === 'back') {
-    px(30, 14, 36, 20, hair)
-    px(26, 20, 44, 18, hair)
-    px(34, 36, 28, 8, hairDark)
-    px(36, 42, 24, 6, skin)
-    px(28, 48, 40, 26, dress)
-    px(26, 54, 44, 14, dressShade)
-    px(34, 74, 12, 10, skin)
-    px(50, 74, 12, 10, skin)
-    px(34, 84, 12, 4, shoe)
-    px(50, 84, 12, 4, shoe)
+    px(30, 12, 36, 18, hair)
+    px(26, 18, 44, 16, hair)
+    px(34, 32, 28, 8, hairDark)
+    px(36, 38, 24, 6, skin)
+    px(28, 44, 40, 14, blouse)
+    px(26, 50, 44, 8, blouseShade)
+    px(26, 58, 44, 24, skirt)
+    px(24, 68, 48, 14, skirtShade)
+    px(34, 82, 12, 8, boot)
+    px(50, 82, 12, 8, boot)
   } else {
     const legOffset = pose === 'front' ? 3 : 0
-    px(30, 10, 36, 14, hair)
-    px(26, 16, 44, 20, hair)
-    px(34, 26, 28, 18, skin)
-    px(40, 32, 4, 4, '#3a2a22')
-    px(52, 32, 4, 4, '#3a2a22')
-    px(42, 40, 12, 3, '#d09090')
-    px(24, 22, 8, 14, hair)
-    px(64, 22, 8, 14, hair)
-    px(34, 44, 28, 6, skin)
-    px(26, 50, 44, 24, dress)
-    px(30, 56, 36, 12, dressShade)
-    px(34, 74, 12, 10, skin)
-    px(50, 74, 12, 10, skin)
-    px(34 + legOffset, 84, 12, 4, shoe)
-    px(50 - legOffset, 84, 12, 4, shoe)
+    px(30, 8, 36, 14, hair)
+    px(26, 14, 44, 18, hair)
+    px(34, 24, 28, 16, skin)
+    px(40, 30, 4, 4, '#3a2a22')
+    px(52, 30, 4, 4, '#3a2a22')
+    px(42, 38, 12, 3, '#d09090')
+    px(24, 18, 8, 14, hair)
+    px(64, 18, 8, 14, hair)
+    px(34, 40, 28, 6, skin)
+    px(22, 48, 8, 12, skin)
+    px(66, 48, 8, 12, skin)
+    px(28, 46, 40, 12, blouse)
+    px(30, 52, 36, 6, blouseShade)
+    px(26, 58, 44, 24, skirt)
+    px(28, 70, 40, 12, skirtShade)
+    px(34 + legOffset, 82, 12, 8, boot)
+    px(50 - legOffset, 82, 12, 8, boot)
   }
 
   return c

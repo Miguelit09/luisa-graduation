@@ -26,7 +26,7 @@ Edita [`src/stations.js`](src/stations.js): cada casilla tiene `title`, `verse` 
 
 Sustituye el archivo:
 
-`public/assets/photo-placeholder.jpg`
+`public/assets/photo.jpeg`
 
 o cambia la ruta `photo` de la casilla 11 en `stations.js`.
 

@@ -76,8 +76,11 @@ function placeCharacter(stationId, animate = false) {
 function cameraTo(stationId) {
   const viewportH = els.viewport.clientHeight || window.innerHeight * 0.75
   const focusY = stationY(stationId) + TILE_SIZE / 2
-  // Deja la casilla un poco sobre el centro (espacio para la nota)
-  const offset = focusY - viewportH * 0.42
+  // 3 casillas adelante (arriba) y 2 atrás (abajo)
+  const ahead = 3
+  const behind = 2
+  const focusFromTop = viewportH * (ahead / (ahead + behind))
+  const offset = focusY - focusFromTop
   els.world.style.transform = `translate3d(0, ${-offset}px, 0)`
 }
 
@@ -196,7 +199,7 @@ async function init() {
 
   try {
     app.frames = await loadCharacterFrames(
-      `${import.meta.env.BASE_URL}assets/character-sheet.jpg`,
+      `${import.meta.env.BASE_URL}assets/character-sheet.jpg?v=blusa-falda`,
     )
     setCharacterPose('idle')
   } catch (err) {

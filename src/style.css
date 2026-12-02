@@ -339,7 +339,8 @@ button {
 .note-panel {
   position: absolute;
   z-index: 4;
-  top: 10%;
+  top: auto;
+  bottom: calc(var(--controls-h) + 0.85rem);
   width: min(52%, 190px);
   max-height: calc(100% - var(--controls-h) - 1.5rem);
   overflow-y: auto;
@@ -369,7 +370,8 @@ button {
 }
 
 .note-panel.is-finale {
-  top: 8%;
+  top: 6%;
+  bottom: auto;
   width: min(78%, 280px);
   left: 50%;
   right: auto;

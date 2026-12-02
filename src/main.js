@@ -15,6 +15,7 @@ const app = {
   walkTimer: null,
   frameTimer: null,
   walkFrameToggle: false,
+  music: null,
 }
 
 const els = {
@@ -176,7 +177,39 @@ function goTo(nextId) {
   }, WALK_MS)
 }
 
+function startMusic() {
+  if (!app.music) return
+  const play = app.music.play()
+  if (play && typeof play.catch === 'function') play.catch(() => {})
+}
+
+function setupMusic() {
+  const music = new Audio(`${import.meta.env.BASE_URL}assets/music.mp3`)
+  music.loop = true
+  music.preload = 'auto'
+  music.volume = 0.45
+  app.music = music
+
+  // Intenta desde el inicio; si el navegador bloquea autoplay, el primer gesto lo enciende
+  startMusic()
+
+  const unlock = () => {
+    startMusic()
+    window.removeEventListener('pointerdown', unlock)
+    window.removeEventListener('keydown', unlock)
+  }
+  window.addEventListener('pointerdown', unlock)
+  window.addEventListener('keydown', unlock)
+
+  document.addEventListener('visibilitychange', () => {
+    if (!app.music) return
+    if (document.hidden) app.music.pause()
+    else startMusic()
+  })
+}
+
 function enterExperience() {
+  startMusic()
   els.intro.classList.add('is-hidden')
   els.intro.hidden = true
   els.experience.hidden = false
@@ -196,6 +229,7 @@ async function init() {
   document.documentElement.style.setProperty('--tile-size', `${TILE_SIZE}px`)
 
   buildPath()
+  setupMusic()
 
   try {
     app.frames = await loadCharacterFrames(
